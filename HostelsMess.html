@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostels & Mess Management - Campus OHD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Plus Jakarta Sans', sans-serif; }</style>
+    <script>tailwind.config = { theme: { extend: { colors: { brandYellow: '#EAB308', brandRed: '#DC2626', darkText: '#0F172A' } } } }</script>
+</head>
+<body class="bg-slate-50 text-darkText h-screen flex overflow-hidden">
+
+    <aside id="sidebar" class="w-64 bg-slate-950 text-slate-400 flex flex-col justify-between border-r border-slate-900 h-full select-none transition-all duration-300 ease-in-out flex-shrink-0 z-20 shadow-xl shadow-black/20">
+        <div>
+            <div class="p-5 border-b border-slate-900 flex items-center space-x-3 h-16 overflow-hidden bg-slate-950">
+                <div class="w-8 h-8 bg-gradient-to-tr from-brandYellow to-amber-500 rounded-xl flex items-center justify-center font-bold text-white shadow-md shadow-amber-500/10 flex-shrink-0">
+                    O
+                </div>
+                <span class="font-bold text-base text-white tracking-tight sidebar-text transition-opacity duration-200">Campus<span class="text-brandYellow font-extrabold">OHD</span></span>
+            </div>
+
+            <div class="p-3 mx-4 my-4 bg-slate-900/60 rounded-xl border border-slate-900 flex items-center space-x-3 overflow-hidden h-14 transition-colors">
+                <div class="relative flex-shrink-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-slate-800 to-slate-900 rounded-lg flex items-center justify-center text-slate-300 font-bold text-xs border border-slate-700">
+                        AD
+                    </div>
+                    <div class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-slate-950"></div>
+                </div>
+                <div class="sidebar-text transition-opacity duration-200 whitespace-nowrap">
+                    <h4 class="text-xs font-bold text-slate-200 tracking-wide">System Admin</h4>
+                    <p class="text-[10px] text-slate-500 font-medium">admin@campus.edu</p>
+                </div>
+            </div>
+
+            <div class="px-3 space-y-1 overflow-y-auto max-h-[calc(100vh-14rem)]">
+                <p class="px-3 text-[10px] font-bold text-slate-600 uppercase tracking-widest mb-2 sidebar-text">Main Core</p>
+                
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-white/5 border border-white/5 text-white font-semibold text-sm transition-all duration-150 group" title="Overview Console">
+                    <svg class="w-4 h-4 text-brandYellow flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6a7.5 7.5 0 107.5 7.5h-7.5V6z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5H21A7.5 7.5 0 0013.5 3v7.5z"></path></svg>
+                    <span class="sidebar-text whitespace-nowrap">Overview Console</span>
+                </a>
+
+                <div>
+                    <button 
+                        onclick="toggleDropdown('requestMenu', 'requestArrow')" 
+                        class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent hover:border-white/5 font-semibold text-sm transition-all duration-150 group focus:outline-none"
+                        title="Request Logs"
+                    >
+                        <div class="flex items-center space-x-3 overflow-hidden">
+                            <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-colors flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"></path></svg>
+                            <span class="sidebar-text whitespace-nowrap">Request Logs</span>
+                        </div>
+                        <svg id="requestArrow" class="w-3.5 h-3.5 transform transition-transform duration-200 text-slate-600 group-hover:text-slate-400 sidebar-text flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                    </button>
+
+                    <div id="requestMenu" class="hidden pl-8 mt-1 space-y-0.5 border-l border-slate-900 ml-5 transition-all duration-300 overflow-hidden">
+                        <a href="UnassignedRequests.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap"><span class="w-1 h-1 bg-amber-500 rounded-full"></span><span class="sidebar-text">Unassigned</span></a>
+                        <a href="AssignedRequests.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap"><span class="w-1 h-1 bg-blue-500 rounded-full"></span><span class="sidebar-text">Assigned</span></a>
+                        <a href="WorkInProgressRequests.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap"><span class="w-1 h-1 bg-indigo-400 rounded-full"></span><span class="sidebar-text">Work in Progress</span></a>
+                        <a href="NeedMoreInfoRequests.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap"><span class="w-1 h-1 bg-orange-400 rounded-full"></span><span class="sidebar-text">Need More Info</span></a>
+                        <a href="ClosedRequests.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap"><span class="w-1 h-1 bg-emerald-500 rounded-full"></span><span class="sidebar-text">Closed</span></a>
+                        <a href="RejectedRequests.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap"><span class="w-1 h-1 bg-brandRed rounded-full"></span><span class="sidebar-text">Rejected</span></a>
+                    </div>
+                </div>
+
+                <p class="px-3 text-[10px] font-bold text-slate-600 uppercase tracking-widest pt-4 mb-2 sidebar-text">Management Controls</p>
+
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent hover:border-white/5 font-semibold text-sm transition-all duration-150 group" title="User Accounts">
+                    <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-colors flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-2.533-3.076 12.006 12.006 0 01-4.212-1.32A11.952 11.952 0 0012 12.75c-2.907 0-5.56 1.034-7.626 2.748a4.125 4.125 0 00-2.533 3.076 9.337 9.337 0 004.121.952 9.38 9.38 0 002.625-.372M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"></path></svg>
+                    <span class="sidebar-text whitespace-nowrap">User Accounts</span>
+                </a>
+
+                <div>
+                    <button 
+                        onclick="toggleDropdown('facilityMenu', 'facilityArrow')" 
+                        class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent hover:border-white/5 font-semibold text-sm transition-all duration-150 group focus:outline-none"
+                        title="Campus Facilities"
+                    >
+                        <div class="flex items-center space-x-3 overflow-hidden">
+                            <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-colors flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
+                            <span class="sidebar-text whitespace-nowrap">Campus Facilities</span>
+                        </div>
+                        <svg id="facilityArrow" class="w-3.5 h-3.5 transform transition-transform duration-200 text-slate-600 group-hover:text-slate-400 sidebar-text flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                        </svg>
+                    </button>
+
+                    <div id="facilityMenu" class="hidden pl-8 mt-1 space-y-0.5 border-l border-slate-900 ml-5 transition-all duration-300 overflow-hidden">
+                        <a href="Classrooms.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap">
+                            <span class="w-1 h-1 bg-amber-500 rounded-full flex-shrink-0"></span><span class="sidebar-text">Classrooms</span>
+                        </a>
+                        <a href="ComputerLabs.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap">
+                            <span class="w-1 h-1 bg-blue-500 rounded-full flex-shrink-0"></span><span class="sidebar-text">Computer Labs</span>
+                        </a>
+                        <a href="HostelsMess.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap">
+                            <span class="w-1 h-1 bg-indigo-400 rounded-full flex-shrink-0"></span><span class="sidebar-text">Hostels & Mess</span>
+                        </a>
+                        <a href="Canteen.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap">
+                            <span class="w-1 h-1 bg-orange-400 rounded-full flex-shrink-0"></span><span class="sidebar-text">Canteen & Cafeteria</span>
+                        </a>
+                        <a href="Gymnasium.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap">
+                            <span class="w-1 h-1 bg-emerald-500 rounded-full flex-shrink-0"></span><span class="sidebar-text">Gymnasium</span>
+                        </a>
+                        <a href="FacultyClub.html" class="flex items-center space-x-2 py-2 px-3 text-xs font-medium text-slate-500 hover:text-slate-200 rounded-lg transition-colors whitespace-nowrap">
+                            <span class="w-1 h-1 bg-brandRed rounded-full flex-shrink-0"></span><span class="sidebar-text">Faculty Club</span>
+                        </a>
+                    </div>
+                </div>
+
+                <p class="px-3 text-[10px] font-bold text-slate-600 uppercase tracking-widest pt-4 mb-2 sidebar-text">System Tools</p>
+
+                <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent hover:border-white/5 font-semibold text-sm transition-all duration-150 group" title="Summary Reports">
+                    <svg class="w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-colors flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v5.25c0 .621-.504 1.125-1.125 1.125h-2.25A1.125 1.125 0 013 18.375v-5.25zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125v-9.75zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v14.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"></path></svg>
+                    <span class="sidebar-text whitespace-nowrap">Summary Reports</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="p-4 border-t border-slate-900/60 bg-slate-950/40">
+            <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-500 hover:bg-red-950/20 hover:text-red-400 border border-transparent hover:border-red-900/20 font-semibold text-sm transition-all duration-150" title="Logout Session">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"></path></svg>
+                <span class="sidebar-text whitespace-nowrap">Logout Session</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden">
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 flex-shrink-0"><h2 class="text-lg font-bold text-darkText">Hostels & Mess Management Terminal</h2></header>
+        <div class="p-8 flex-1 overflow-y-auto space-y-6">
+            <div class="bg-white p-4 border border-slate-200 rounded-2xl shadow-sm grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                <input type="text" id="searchBox" onkeyup="filterTable()" placeholder="Search Wing Name..." class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none">
+                <select id="statusFilter" onchange="filterTable()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 focus:outline-none"><option value="all">All Status</option><option value="Active Issues">Active Issues</option></select>
+                <select id="severityFilter" onchange="filterTable()" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-600 focus:outline-none"><option value="all">All Severity</option><option value="Medium">Medium</option></select>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 bg-slate-50/70 text-xs font-bold text-slate-400 uppercase tracking-wider"><th class="p-4 pl-6">Wing ID</th><th class="p-4">Wing Name / Block</th><th class="p-4">Mess Operations</th><th class="p-4">Severity</th><th class="p-4 pr-6 text-right">Workflow</th></tr>
+                    </thead>
+                    <tbody id="dataTable" class="text-sm font-medium text-slate-600 divide-y divide-slate-100">
+                        <tr class="table-row" data-status="Active Issues" data-severity="Medium">
+                            <td class="p-4 pl-6 font-bold text-darkText">H-02</td><td class="p-4">Boys Hostel Dining Mess (Wing B)</td>
+                            <td class="p-4"><span class="px-2 py-0.5 text-xs bg-orange-50 text-orange-700 border border-orange-200 font-bold rounded-md">Active Issues</span></td>
+                            <td class="p-4"><span class="text-slate-500 font-bold text-xs">Medium</span></td>
+                            <td class="p-4 pr-6 text-right"><button class="text-xs bg-slate-900 text-white font-bold px-3 py-1.5 rounded-lg hover:bg-slate-800">Manage Kitchen</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function toggleDropdown(menuId, arrowId) { document.getElementById(menuId).classList.toggle('hidden'); document.getElementById(arrowId).classList.toggle('rotate-180'); }
+        function toggleSidebar() { document.getElementById('sidebar').classList.toggle('w-64'); document.getElementById('sidebar').classList.toggle('w-20'); }
+        function filterTable() {
+            const search = document.getElementById('searchBox').value.toLowerCase();
+            const status = document.getElementById('statusFilter').value;
+            const severity = document.getElementById('severityFilter').value;
+            document.querySelectorAll('.table-row').forEach(row => {
+                const blockName = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+                const rStat = row.getAttribute('data-status');
+                const rSev = row.getAttribute('data-severity');
+                if (blockName.includes(search) && (status === 'all' || rStat === status) && (severity === 'all' || rSev === severity)) { row.style.display = ''; } else { row.style.display = 'none'; }
+            });
+        }
+    </script>
+</body>
+</html>
